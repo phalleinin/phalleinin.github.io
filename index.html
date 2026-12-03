@@ -24,8 +24,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .filters button{font:inherit;font-size:.95rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.entry{display:grid;grid-template-columns:5fr 7fr;gap:24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0 0 20px}
-.thumb{border-radius:6px;background:var(--chip);border:1px solid var(--line);overflow:hidden;align-self:start;aspect-ratio:16/10}
+.entry{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;margin:0 0 24px}
+.thumb{max-width:360px;margin:0 0 16px;border-radius:6px;background:var(--chip);border:1px solid var(--line);overflow:hidden;align-self:start;aspect-ratio:16/10}
 .thumb svg,.thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .tool{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.95rem;margin:0 0 4px}
 .dot{width:10px;height:10px;border-radius:50%;flex:none}
@@ -35,9 +35,16 @@ h2{font-size:1.35rem;line-height:1.25;margin:0 0 8px;font-weight:600}
 dl{display:grid;grid-template-columns:7.5rem 1fr;gap:6px 12px;margin:0 0 16px;font-size:.95rem}
 dt{color:var(--muted)}dd{margin:0}
 .btn{display:inline-block;padding:8px 16px;border-radius:6px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:500}
+.find{margin:0 0 20px;padding-left:20px;max-width:70ch}.find li{margin:0 0 6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.tabs button{font:inherit;font-size:.9rem;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.shot{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--chip)}
+.shot img{display:block;width:100%;height:auto}
+.cap{color:var(--muted);font-size:.9rem;margin:6px 0 18px}
 .soon{color:var(--muted);font-size:.95rem}
 footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
-@media (max-width:720px){.entry{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:0}dt{margin-top:8px}}
+@media (max-width:720px){.entry{padding:16px}dl{grid-template-columns:1fr;gap:0}dt{margin-top:8px}}
 </style>
 </head>
 <body>
@@ -58,55 +65,73 @@ footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:v
 </div>
 <script>
 /* TO ADD A DASHBOARD: copy one block below, paste it at the top of the list, then edit the text.
+   findings: 2 to 4 short sentences about what the data showed.
+   images: screenshots uploaded to the repository, e.g. {src:"my-shot.png", caption:"Page name"}; use [] for none.
    link: the dashboard URL, or "" if there is none yet.
-   image: a screenshot as a data: URL, or "" to show a drawn placeholder.
    color: dot colour for the tool. status: Complete, In progress or Planned. */
 var DASHBOARDS = [
   {
     title: "Café revenue and operations dashboard",
     tool: "Power BI", color: "#F2C811", status: "Complete",
     question: "Which days, menu items and hours drive café revenue, and what will daily revenue look like next?",
-    data: "Public Kaggle café sales dataset (2023), 10,000 transactions",
+    findings: [
+      "Revenue is steady: monthly revenue stays between $6.6K (February) and $7.4K (June), and every weekday brings in $11.7K to $12.4K.",
+      "Salad, sandwich and smoothie together bring in just over half of revenue ($44.1K of $84.9K).",
+      "Nearly a third of transactions (3,005 of 9,514) have no payment method recorded, a gap worth fixing at the point of sale.",
+      "The forecast for January 2024 averages about $236 per day ($7.08K over the 30 days shown)."
+    ],
+    images: [
+      {src: "cafe-sales-trend.png", caption: "Sales Trend"},
+      {src: "cafe-menu-performance.png", caption: "Menu Performance"},
+      {src: "cafe-operational-insights.png", caption: "Operational Insights"},
+      {src: "cafe-predictive-insights.png", caption: "Predictive Insights"}
+    ],
+    data: "Public Kaggle café sales dataset (2023): 10,000 raw transactions, cleaned to 9,514 records for the model and the dashboard",
     method: "Daily revenue forecast comparing Linear Regression and Ridge, with a chronological split to prevent data leakage",
-    pages: "Four pages: Sales Trend, Menu Performance, Operational Insights, Predictive Insights, with KPI cards, a heatmap and slicers",
+    pages: "Four pages (Sales Trend, Menu Performance, Operational Insights, Predictive Insights) with KPI cards, matrix tables and slicers",
     role: "AUPP Business Intelligence capstone, group project, April 2026. I built the predictive analytics and the dashboard.",
     stack: "Power BI, DAX, Power Query, Python (pandas, scikit-learn)",
-    link: "", image: ""
+    link: ""
   },
   {
     title: "Café sales dashboard in Tableau",
     tool: "Tableau", color: "#2B6CB0", status: "In progress",
     question: "The same café data rebuilt in Tableau, to compare how each tool answers the same questions.",
+    findings: [], images: [],
     data: "Public Kaggle café sales dataset (2023)",
-    method: "",
-    pages: "",
-    role: "Individual project.",
-    stack: "Tableau",
-    link: "", image: ""
+    method: "", pages: "", role: "Individual project.", stack: "Tableau",
+    link: ""
   }
 ];
 
-var listEl = document.getElementById("list"), filtersEl = document.getElementById("filters"), active = "All";
+var listEl = document.getElementById("list"), filtersEl = document.getElementById("filters"), active = "All", shown = {};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function row(k,v){return v?"<dt>"+k+"</dt><dd>"+esc(v)+"</dd>":""}
 function placeholder(){
-  return '<svg viewBox="0 0 320 200" role="img" aria-label="Placeholder dashboard layout">'+
+  return '<div class="thumb"><svg viewBox="0 0 320 200" role="img" aria-label="Placeholder dashboard layout">'+
   '<rect x="16" y="16" width="88" height="40" rx="4" fill="var(--surface)" stroke="var(--line)"/>'+
   '<rect x="116" y="16" width="88" height="40" rx="4" fill="var(--surface)" stroke="var(--line)"/>'+
   '<rect x="216" y="16" width="88" height="40" rx="4" fill="var(--surface)" stroke="var(--line)"/>'+
   '<rect x="16" y="68" width="180" height="116" rx="4" fill="var(--surface)" stroke="var(--line)"/>'+
   '<polyline points="28,160 60,138 92,146 124,112 156,120 184,90" fill="none" stroke="var(--accent)" stroke-width="3"/>'+
   '<rect x="208" y="68" width="96" height="116" rx="4" fill="var(--surface)" stroke="var(--line)"/>'+
-  '<rect x="220" y="150" width="14" height="24" fill="var(--accent)"/><rect x="242" y="124" width="14" height="50" fill="var(--accent)"/><rect x="264" y="100" width="14" height="74" fill="var(--accent)"/></svg>';
+  '<rect x="220" y="150" width="14" height="24" fill="var(--accent)"/><rect x="242" y="124" width="14" height="50" fill="var(--accent)"/><rect x="264" y="100" width="14" height="74" fill="var(--accent)"/></svg></div>';
+}
+function gallery(d,i){
+  if(!d.images.length) return placeholder();
+  var n = shown[i]||0, im = d.images[n];
+  var tabs = d.images.length>1 ? '<div class="tabs" role="group" aria-label="Dashboard pages">'+d.images.map(function(x,k){
+    return '<button type="button" aria-pressed="'+(k===n)+'" data-i="'+i+'" data-k="'+k+'">'+esc(x.caption)+'</button>'}).join("")+'</div>' : "";
+  return tabs+'<a class="shot" href="'+esc(im.src)+'" target="_blank" rel="noopener"><img src="'+esc(im.src)+'" alt="'+esc(d.title)+', '+esc(im.caption)+' page"></a><p class="cap">'+esc(im.caption)+'. Select the image to open it full size.</p>';
 }
 function render(){
-  listEl.innerHTML = DASHBOARDS.filter(function(d){return active==="All"||d.tool===active}).map(function(d){
-    var thumb = d.image ? '<img src="'+esc(d.image)+'" alt="Screenshot of '+esc(d.title)+'">' : placeholder();
-    var action = d.link ? '<a class="btn" href="'+esc(d.link)+'" target="_blank" rel="noopener">Open dashboard</a>' : '<span class="soon">Link coming soon</span>';
-    return '<article class="entry"><div class="thumb">'+thumb+'</div><div>'+
-      '<p class="tool"><span class="dot" style="background:'+esc(d.color)+'"></span>'+esc(d.tool)+'<span class="status">'+esc(d.status)+'</span></p>'+
-      '<h2>'+esc(d.title)+'</h2><p class="q">'+esc(d.question)+'</p>'+
-      '<dl>'+row("Data",d.data)+row("Method",d.method)+row("What it shows",d.pages)+row("My role",d.role)+row("Tools",d.stack)+'</dl>'+action+'</div></article>';
+  listEl.innerHTML = DASHBOARDS.map(function(d,i){
+    if(active!=="All"&&d.tool!==active) return "";
+    var finds = d.findings.length ? '<ul class="find">'+d.findings.map(function(f){return "<li>"+esc(f)+"</li>"}).join("")+"</ul>" : "";
+    var action = d.link ? '<a class="btn" href="'+esc(d.link)+'" target="_blank" rel="noopener">Open dashboard</a>' : '<span class="soon">Live link coming soon</span>';
+    return '<article class="entry"><p class="tool"><span class="dot" style="background:'+esc(d.color)+'"></span>'+esc(d.tool)+'<span class="status">'+esc(d.status)+'</span></p>'+
+      '<h2>'+esc(d.title)+'</h2><p class="q">'+esc(d.question)+'</p>'+finds+gallery(d,i)+
+      '<dl>'+row("Data",d.data)+row("Method",d.method)+row("What it shows",d.pages)+row("My role",d.role)+row("Tools",d.stack)+'</dl>'+action+'</article>';
   }).join("");
 }
 function buildFilters(){
@@ -114,6 +139,7 @@ function buildFilters(){
   filtersEl.innerHTML = tools.length<3 ? "" : tools.map(function(t){return '<button type="button" aria-pressed="'+(t===active)+'" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join("");
 }
 filtersEl.addEventListener("click",function(e){var t=e.target.getAttribute&&e.target.getAttribute("data-t");if(t){active=t;buildFilters();render()}});
+listEl.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-k]");if(b){shown[b.getAttribute("data-i")]=+b.getAttribute("data-k");render()}});
 buildFilters();render();
 </script>
 </body>
