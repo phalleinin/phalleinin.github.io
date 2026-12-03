@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nin Phallei, Dashboard Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F2F5F8;--surface:#FFFFFF;--ink:#13202C;--muted:#52606D;--line:#D5DDE5;--accent:#0B6E8A;--accent-ink:#FFFFFF;--chip:#E4EBF1;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E151C;--surface:#161F28;--ink:#E7EDF2;--muted:#9AA8B5;--line:#273441;--accent:#58B4D1;--accent-ink:#0E151C;--chip:#1F2B36;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E151C;--surface:#161F28;--ink:#E7EDF2;--muted:#9AA8B5;--line:#273441;--accent:#58B4D1;--accent-ink:#0E151C;--chip:#1F2B36;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:48px 20px 40px}
+h1{font-size:clamp(2rem,5vw,2.75rem);line-height:1.1;margin:0 0 12px;font-weight:600;letter-spacing:-.02em}
+.lead{font-size:1.15rem;max-width:60ch;margin:0 0 8px}
+.sub{color:var(--muted);max-width:60ch;margin:0 0 20px}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 36px}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filters button{font:inherit;font-size:.95rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.entry{display:grid;grid-template-columns:5fr 7fr;gap:24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0 0 20px}
+.thumb{border-radius:6px;background:var(--chip);border:1px solid var(--line);overflow:hidden;align-self:start;aspect-ratio:16/10}
+.thumb svg,.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.tool{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.95rem;margin:0 0 4px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.status{margin-left:auto;font-size:.9rem;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--muted)}
+h2{font-size:1.35rem;line-height:1.25;margin:0 0 8px;font-weight:600}
+.q{margin:0 0 14px;max-width:62ch}
+dl{display:grid;grid-template-columns:7.5rem 1fr;gap:6px 12px;margin:0 0 16px;font-size:.95rem}
+dt{color:var(--muted)}dd{margin:0}
+.btn{display:inline-block;padding:8px 16px;border-radius:6px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:500}
+.soon{color:var(--muted);font-size:.95rem}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+@media (max-width:720px){.entry{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:0}dt{margin-top:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Nin Phallei</h1>
+    <p class="lead">Data and BI analyst. I turn raw data into dashboards and forecasts that answer business questions.</p>
+    <p class="sub">ICT student at the American University of Phnom Penh. Each project below states the question, the data, the method and my role.</p>
+    <p class="links">
+      <a href="mailto:phalleinin@gmail.com">phalleinin@gmail.com</a>
+      <a href="https://linkedin.com/in/nin-phallei-212459274" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/phalleinin" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </header>
+  <div class="filters" id="filters" role="group" aria-label="Filter dashboards by tool"></div>
+  <main id="list"></main>
+  <footer>Looking for a junior data analyst or BI role in Phnom Penh. Contact me by email or LinkedIn.</footer>
+</div>
+<script>
+/* TO ADD A DASHBOARD: copy one block below, paste it at the top of the list, then edit the text.
+   link: the dashboard URL, or "" if there is none yet.
+   image: a screenshot as a data: URL, or "" to show a drawn placeholder.
+   color: dot colour for the tool. status: Complete, In progress or Planned. */
+var DASHBOARDS = [
+  {
+    title: "Café revenue and operations dashboard",
+    tool: "Power BI", color: "#F2C811", status: "Complete",
+    question: "Which days, menu items and hours drive café revenue, and what will daily revenue look like next?",
+    data: "Public Kaggle café sales dataset (2023), 10,000 transactions",
+    method: "Daily revenue forecast comparing Linear Regression and Ridge, with a chronological split to prevent data leakage",
+    pages: "Four pages: Sales Trend, Menu Performance, Operational Insights, Predictive Insights, with KPI cards, a heatmap and slicers",
+    role: "AUPP Business Intelligence capstone, group project, April 2026. I built the predictive analytics and the dashboard.",
+    stack: "Power BI, DAX, Power Query, Python (pandas, scikit-learn)",
+    link: "", image: ""
+  },
+  {
+    title: "Café sales dashboard in Tableau",
+    tool: "Tableau", color: "#2B6CB0", status: "In progress",
+    question: "The same café data rebuilt in Tableau, to compare how each tool answers the same questions.",
+    data: "Public Kaggle café sales dataset (2023)",
+    method: "",
+    pages: "",
+    role: "Individual project.",
+    stack: "Tableau",
+    link: "", image: ""
+  }
+];
+
+var listEl = document.getElementById("list"), filtersEl = document.getElementById("filters"), active = "All";
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function row(k,v){return v?"<dt>"+k+"</dt><dd>"+esc(v)+"</dd>":""}
+function placeholder(){
+  return '<svg viewBox="0 0 320 200" role="img" aria-label="Placeholder dashboard layout">'+
+  '<rect x="16" y="16" width="88" height="40" rx="4" fill="var(--surface)" stroke="var(--line)"/>'+
+  '<rect x="116" y="16" width="88" height="40" rx="4" fill="var(--surface)" stroke="var(--line)"/>'+
+  '<rect x="216" y="16" width="88" height="40" rx="4" fill="var(--surface)" stroke="var(--line)"/>'+
+  '<rect x="16" y="68" width="180" height="116" rx="4" fill="var(--surface)" stroke="var(--line)"/>'+
+  '<polyline points="28,160 60,138 92,146 124,112 156,120 184,90" fill="none" stroke="var(--accent)" stroke-width="3"/>'+
+  '<rect x="208" y="68" width="96" height="116" rx="4" fill="var(--surface)" stroke="var(--line)"/>'+
+  '<rect x="220" y="150" width="14" height="24" fill="var(--accent)"/><rect x="242" y="124" width="14" height="50" fill="var(--accent)"/><rect x="264" y="100" width="14" height="74" fill="var(--accent)"/></svg>';
+}
+function render(){
+  listEl.innerHTML = DASHBOARDS.filter(function(d){return active==="All"||d.tool===active}).map(function(d){
+    var thumb = d.image ? '<img src="'+esc(d.image)+'" alt="Screenshot of '+esc(d.title)+'">' : placeholder();
+    var action = d.link ? '<a class="btn" href="'+esc(d.link)+'" target="_blank" rel="noopener">Open dashboard</a>' : '<span class="soon">Link coming soon</span>';
+    return '<article class="entry"><div class="thumb">'+thumb+'</div><div>'+
+      '<p class="tool"><span class="dot" style="background:'+esc(d.color)+'"></span>'+esc(d.tool)+'<span class="status">'+esc(d.status)+'</span></p>'+
+      '<h2>'+esc(d.title)+'</h2><p class="q">'+esc(d.question)+'</p>'+
+      '<dl>'+row("Data",d.data)+row("Method",d.method)+row("What it shows",d.pages)+row("My role",d.role)+row("Tools",d.stack)+'</dl>'+action+'</div></article>';
+  }).join("");
+}
+function buildFilters(){
+  var tools = ["All"]; DASHBOARDS.forEach(function(d){if(tools.indexOf(d.tool)<0)tools.push(d.tool)});
+  filtersEl.innerHTML = tools.length<3 ? "" : tools.map(function(t){return '<button type="button" aria-pressed="'+(t===active)+'" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join("");
+}
+filtersEl.addEventListener("click",function(e){var t=e.target.getAttribute&&e.target.getAttribute("data-t");if(t){active=t;buildFilters();render()}});
+buildFilters();render();
+</script>
+</body>
+</html>
