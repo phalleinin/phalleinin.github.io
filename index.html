@@ -66,7 +66,7 @@ footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:v
 <script>
 /* TO ADD A DASHBOARD: copy one block below, paste it at the top of the list, then edit the text.
    findings: 2 to 4 short sentences about what the data showed.
-   images: screenshots uploaded to the repository, e.g. {src:"my-shot.png", caption:"Page name"}; use [] for none.
+   images: screenshots kept in one folder per dashboard, e.g. {src:"my-dashboard/page-1.png", caption:"Page name"}; use [] for none.
    link: the dashboard URL, or "" if there is none yet.
    color: dot colour for the tool. status: Complete, In progress or Planned. */
 var DASHBOARDS = [
@@ -81,16 +81,35 @@ var DASHBOARDS = [
       "The forecast for January 2024 averages about $236 per day ($7.08K over the 30 days shown)."
     ],
     images: [
-      {src: "cafe-sales-trend.png", caption: "Sales Trend"},
-      {src: "cafe-menu-performance.png", caption: "Menu Performance"},
-      {src: "cafe-operational-insights.png", caption: "Operational Insights"},
-      {src: "cafe-predictive-insights.png", caption: "Predictive Insights"}
+      {src: "cafe-sales-dashboard/cafe-sales-trend.png", caption: "Sales Trend"},
+      {src: "cafe-sales-dashboard/cafe-menu-performance.png", caption: "Menu Performance"},
+      {src: "cafe-sales-dashboard/cafe-operational-insights.png", caption: "Operational Insights"},
+      {src: "cafe-sales-dashboard/cafe-predictive-insights.png", caption: "Predictive Insights"}
     ],
     data: "Public Kaggle café sales dataset (2023): 10,000 raw transactions, cleaned to 9,514 records for the model and the dashboard",
     method: "Daily revenue forecast comparing Linear Regression and Ridge, with a chronological split to prevent data leakage",
     pages: "Four pages (Sales Trend, Menu Performance, Operational Insights, Predictive Insights) with KPI cards, matrix tables and slicers",
     role: "AUPP Business Intelligence capstone, group project, April 2026. I built the predictive analytics and the dashboard.",
     stack: "Power BI, DAX, Power Query, Python (pandas, scikit-learn)",
+    link: ""
+  },
+  {
+    title: "Supermarket product insights dashboard",
+    tool: "Power BI", color: "#F2C811", status: "Complete",
+    question: "Which products and categories drive supermarket sales, and how are individual sales lines distributed?",
+    findings: [
+      "Laundry Detergent, Jasmine Rice and Body Lotion are the top three products by sales ($9.8K, $8.9K and $8.4K).",
+      "Sales rank and unit rank differ: Fresh Milk sold more than twice as many units as Laundry Detergent (2,576 vs 1,103) but earned less ($6.2K vs $9.8K) because of its lower price.",
+      "Most sales lines are small: the smallest $25 bin holds 1,026 sales lines, far more than any other bin."
+    ],
+    images: [
+      {src: "supermarket-sales-dashboard/supermarket-product-insights.png", caption: "Product Insights"}
+    ],
+    data: "Supermarket sales data: $116.3K in sales, 60,710 units, 8 branches and 20 products",
+    method: "",
+    pages: "KPI cards, top products, sales by category, a sales line distribution and a product table, with slicers for supermarket, branch, city, category, channel and month",
+    role: "",
+    stack: "Power BI",
     link: ""
   },
   {
