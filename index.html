@@ -53,33 +53,22 @@ footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:v
     <h1>Nin Phallei</h1>
     <p class="lead"> ICT student at the American University of Phnom Penh. This porfolio is mainly about turning raw data into dashboards and forecasts that answer business questions.</p>
     <p class="links">
-      <a href="mailto:phalleinin@gmail.com">phalleinin@gmail.com</a>
+      <a href="mailto:phalleinin@gmail.com">Gmail</a>
+      <a href="http://t.me/Phallei" target="_blank" rel="noopener">Telegram</a>
       <a href="https://linkedin.com/in/nin-phallei-212459274" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/phalleinin" target="_blank" rel="noopener">GitHub</a>
-      <a href="http://t.me/Phallei" target="_blank" rel="noopener">Telegram</a>
     </p>
   </header>
   <div class="filters" id="filters" role="group" aria-label="Filter dashboards by tool"></div>
   <main id="list"></main>
-  <footer> Contact me by my telegram email.</footer>
+  <footer> Contact me by my telegram or email.</footer>
 </div>
 <script>
-/* TO ADD A DASHBOARD: copy one block below, paste it at the top of the list, then edit the text.
-   findings: 2 to 4 short sentences about what the data showed.
-   images: screenshots kept in one folder per dashboard, e.g. {src:"my-dashboard/page-1.png", caption:"Page name"}; use [] for none.
-   link: the dashboard URL, or "" if there is none yet.
-   color: dot colour for the tool. status: Complete, In progress or Planned. */
 var DASHBOARDS = [
   {
     title: "Café revenue and operations dashboard",
     tool: "Power BI", color: "#F2C811", status: "Complete",
     question: "Which days, menu items and hours drive café revenue, and what will daily revenue look like next?",
-    findings: [
-      "Revenue is steady: monthly revenue stays between $6.6K (February) and $7.4K (June), and every weekday brings in $11.7K to $12.4K.",
-      "Salad, sandwich and smoothie together bring in just over half of revenue ($44.1K of $84.9K).",
-      "Nearly a third of transactions (3,005 of 9,514) have no payment method recorded, a gap worth fixing at the point of sale.",
-      "The forecast for January 2024 averages about $236 per day ($7.08K over the 30 days shown)."
-    ],
     images: [
       {src: "cafe-sales-dashboard/cafe-sales-trend.png", caption: "Sales Trend"},
       {src: "cafe-sales-dashboard/cafe-menu-performance.png", caption: "Menu Performance"},
@@ -97,11 +86,6 @@ var DASHBOARDS = [
     title: "Supermarket product insights dashboard",
     tool: "Power BI", color: "#F2C811", status: "Complete",
     question: "Which products and categories drive supermarket sales, and how are individual sales lines distributed?",
-    findings: [
-      "Laundry Detergent, Jasmine Rice and Body Lotion are the top three products by sales ($9.8K, $8.9K and $8.4K).",
-      "Sales rank and unit rank differ: Fresh Milk sold more than twice as many units as Laundry Detergent (2,576 vs 1,103) but earned less ($6.2K vs $9.8K) because of its lower price.",
-      "Most sales lines are small: the smallest $25 bin holds 1,026 sales lines, far more than any other bin."
-    ],
     images: [
       {src: "supermarket-sales-dashboard/supermarket-product-insights.png", caption: "Product Insights"}
     ],
