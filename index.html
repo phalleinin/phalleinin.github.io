@@ -54,7 +54,7 @@ footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:v
     <p class="lead"> ICT student at the American University of Phnom Penh. This porfolio is mainly about turning raw data into dashboards and forecasts that answer business questions.</p>
     <p class="links">
       <a href="mailto:phalleinin@gmail.com">Gmail</a>
-      <a href="http://t.me/Phallei" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://t.me/Phallei" target="_blank" rel="noopener">Telegram</a>
       <a href="https://linkedin.com/in/nin-phallei-212459274" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/phalleinin" target="_blank" rel="noopener">GitHub</a>
     </p>
@@ -142,7 +142,7 @@ function render(){
   listEl.innerHTML = DASHBOARDS.map(function(d,i){
     if(active!=="All"&&d.tool!==active) return "";
     var finds = d.findings.length ? '<ul class="find">'+d.findings.map(function(f){return "<li>"+esc(f)+"</li>"}).join("")+"</ul>" : "";
-    var action = d.link ? '<a class="btn" href="'+esc(d.link)+'" target="_blank" rel="noopener">Open dashboard</a>' : '<span class="soon">Live link coming soon</span>';
+    var action = d.link ? '<a class="btn" href="'+esc(d.link)+'" target="_blank" rel="noopener">Open dashboard</a>' : '';
     return '<article class="entry"><p class="tool"><span class="dot" style="background:'+esc(d.color)+'"></span>'+esc(d.tool)+'<span class="status">'+esc(d.status)+'</span></p>'+
       '<h2>'+esc(d.title)+'</h2><p class="q">'+esc(d.question)+'</p>'+finds+gallery(d,i)+
       '<dl>'+row("Data",d.data)+row("Method",d.method)+row("What it shows",d.pages)+row("My role",d.role)+row("Tools",d.stack)+'</dl>'+action+'</article>';
